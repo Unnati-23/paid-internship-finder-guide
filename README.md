@@ -9,11 +9,10 @@ Live: https://unnati-23.github.io/paid-internship-finder-guide/
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole guide: content, styles and the small script for the prompt builder, copy buttons and checklist |
-| `config.js` | **The only place the KOOKO campaign link is set.** Every "Open KOOKO" button reads `kookoUrl` from here |
 
-## Changing the KOOKO link
+## KOOKO link
 
-Open `config.js` and replace the value of `kookoUrl`. Paste it exactly as given, including all tracking parameters. If the value is empty or still says `PASTE_`, the buttons show "KOOKO link coming soon" instead of a broken link.
+All three "Open KOOKO" buttons in `index.html` link directly to `https://kooko.onelink.me/E5uI/4vp9pl6x`. To change it, find and replace that link in `index.html`.
 
 ## Preview locally
 
