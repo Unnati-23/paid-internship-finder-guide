@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build Your Own Paid Internship Finder | AI with Unnati</title>
+<meta name="description" content="A free guide by AI with Unnati: make a KOOKO skill that finds paid internships in your field, puts them in one spreadsheet sorted by the closest deadline and builds a dashboard. Includes the full copy-and-paste prompt.">
+<meta name="theme-color" content="#D02B2F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#D02B2F;
+    --red-deep:#B32226;
+    --cream:#FFF8E7;
+    --cream-2:#FAEEDC;
+    --sage-bg:#F3F0DE;
+    --sage:#7F9478;
+    --ink:#1E1E1E;
+    --ink-soft:#4A4644;
+    --line:#E7DDC9;
+    --code:#1A1714;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .display{font-family:"Anton","Impact","Arial Narrow Bold",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+  .eyebrow{font-family:"Anton","Impact",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:15px;color:var(--red)}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header.site{border-bottom:2px solid var(--line);padding:28px 0 20px;text-align:center}
+  header.site .brand{font-size:clamp(28px,6vw,40px);color:var(--red);text-decoration:none}
+  header.site nav{margin-top:12px;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  header.site nav a{text-decoration:none;color:var(--ink-soft)}
+  header.site nav a:hover{color:var(--red)}
+
+  /* Hero */
+  .hero{background:var(--red);color:var(--cream);padding:60px 0 54px}
+  .byline{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:17px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);padding:7px 14px;text-decoration:none;font-family:"Anton",sans-serif;letter-spacing:.12em;font-size:14px;text-transform:uppercase;color:var(--cream)}
+  .chip:hover{background:rgba(255,255,255,.24)}
+  .chip svg{width:14px;height:14px}
+  .tag{display:inline-block;margin-top:30px;background:var(--cream);color:var(--red);padding:9px 16px 7px;font-size:16px;letter-spacing:.14em}
+  .hero h1{font-size:clamp(46px,11vw,98px);margin:20px 0 24px;max-width:13ch}
+  .hero p.lede{font-size:clamp(19px,2.6vw,23px);max-width:44ch;margin:0;color:#FFF3E6}
+  .hero-cta{margin-top:34px;background:var(--cream);color:var(--ink);padding:24px 24px 22px;border-left:6px solid var(--ink);max-width:640px}
+  .hero-cta .label{font-weight:700;font-size:16px}
+  .hero-cta .label strong{color:var(--red)}
+  .hero-cta p{margin:6px 0 16px;font-size:17px;color:var(--ink-soft)}
+
+  /* Sections */
+  section.block{padding:66px 0 6px}
+  section.block h2{font-size:clamp(36px,7vw,58px);margin:12px 0 16px}
+  .intro{max-width:62ch;color:var(--ink-soft);margin:0 0 28px}
+  h3.sub{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:26px;margin:34px 0 10px}
+
+  .why{background:var(--sage-bg);border-left:6px solid var(--sage);padding:24px 26px;margin:0}
+  .why .eyebrow{color:var(--sage)}
+  .why p{margin:8px 0 0}
+
+  /* Feature strip */
+  .flow{display:grid;gap:0;border:2px solid var(--ink);background:#fff}
+  .flow div{padding:18px 20px;border-bottom:2px solid var(--ink)}
+  .flow div:last-child{border-bottom:0}
+  .flow b{display:block;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:20px;color:var(--red);margin-bottom:2px}
+
+  /* Steps */
+  .steps{list-style:none;padding:0;margin:0;counter-reset:s;border-top:2px solid var(--ink)}
+  .steps > li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:16px;padding:22px 0;border-bottom:2px solid var(--ink)}
+  .steps > li::before{content:counter(s);font-family:"Anton",sans-serif;font-size:48px;line-height:.9;color:var(--red)}
+  .steps h4{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:22px;margin:0 0 6px}
+  .steps p{margin:0 0 8px;color:var(--ink-soft)}
+  .steps ul{margin:4px 0 0;padding-left:20px;color:var(--ink-soft)}
+  .steps li li{margin:4px 0}
+  .ui{display:inline-block;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--ink);padding:0 7px;font-size:.92em;white-space:nowrap}
+
+  /* Buttons */
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btn{display:inline-block;background:var(--red);color:var(--cream);text-decoration:none;font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:16px;padding:14px 20px 12px;border:0;cursor:pointer;transition:background .15s}
+  .btn:hover{background:var(--red-deep)}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--cream)}
+
+  /* Scene cards */
+  .scenes{display:grid;gap:22px}
+  .scene{background:#fff;border:2px solid var(--ink);padding:24px 22px}
+  .scene.alt{background:var(--cream-2)}
+  .scene h3{font-size:clamp(26px,5vw,36px);margin:8px 0 6px}
+  .scene .who{color:var(--ink-soft);margin:0 0 14px}
+  .badge{display:inline-block;font-family:"Anton",sans-serif;letter-spacing:.12em;font-size:13px;text-transform:uppercase;padding:4px 10px 3px;background:var(--ink);color:var(--cream)}
+  .badge.red{background:var(--red)}
+  .script{display:grid;gap:10px;margin:0 0 6px}
+  .line{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
+  .line .spk{font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:14px;padding:6px 8px 4px;text-align:center;color:#fff;background:var(--ink)}
+  .line .spk.b{background:var(--red)}
+  .line .spk.c{background:var(--sage)}
+  .code{position:relative;background:var(--code);color:#F3E9DA;padding:14px 14px}
+  .code pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;padding-right:78px}
+  .code .copy{position:absolute;top:9px;right:9px;font-family:"Anton",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:13px;background:var(--red);color:#fff;border:0;padding:7px 11px 5px;cursor:pointer}
+  .code .copy:hover{background:var(--red-deep)}
+  .trans{font-size:15px;color:var(--ink-soft);margin:10px 0 0}
+
+  /* Tag cheat sheet */
+  .tags-grid{display:grid;gap:16px}
+  .tagbox{background:#fff;border:2px solid var(--ink);padding:20px 20px}
+  .tagbox h4{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:21px;margin:0 0 6px}
+  .tagbox p{margin:0 0 10px;color:var(--ink-soft);font-size:16px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--code);color:#F3E9DA;padding:5px 9px;border:0;cursor:pointer}
+  .pill:hover{background:var(--red)}
+
+  .note{background:#fff;border:2px solid var(--ink);padding:18px 20px;margin:12px 0}
+  .note b{color:var(--red)}
+
+  /* CTA band */
+  .cta-band{background:var(--red);padding:66px 0;margin-top:76px}
+  .cta-card{background:var(--cream);padding:32px 26px 30px;margin-bottom:22px}
+  .cta-card:last-child{margin-bottom:0}
+  .cta-card h3{font-size:clamp(30px,6vw,46px);margin:10px 0 14px}
+  .cta-card p{margin:0 0 20px;color:var(--ink-soft);max-width:56ch}
+  .keyword{display:inline-block;font-family:"Anton",sans-serif;font-size:clamp(44px,10vw,72px);color:var(--red);letter-spacing:.06em;line-height:1;border:3px dashed var(--red);padding:12px 22px 8px;margin:4px 0 18px}
+
+  footer.site{padding:52px 0 58px;text-align:center;color:var(--ink-soft);font-size:16px}
+  footer.site .name{font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:26px;color:var(--ink)}
+  footer.site .title{margin:4px 0 12px}
+  footer.site a{color:var(--red);font-weight:700;text-decoration:none}
+  footer.site .fine{margin:22px auto 0;font-size:13px;max-width:60ch}
+  footer.site .copy{margin-top:18px;font-size:15px}
+
+  .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--cream);font-weight:700;padding:10px 20px;opacity:0;transition:.25s;pointer-events:none;z-index:10}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (min-width:760px){
+    .wrap{padding:0 24px}
+    .flow{grid-template-columns:repeat(3,1fr)}
+    .flow div{border-bottom:0;border-right:2px solid var(--ink)}
+    .flow div:last-child{border-right:0}
+    .tags-grid{grid-template-columns:1fr 1fr}
+    .scene{padding:28px 28px}
+  }
+  @media (max-width:520px){
+    body{font-size:17px}
+    .steps > li{grid-template-columns:46px 1fr}
+    .steps > li::before{font-size:38px}
+    .line{grid-template-columns:1fr;gap:4px}
+    .line .spk{justify-self:start}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+  .partner{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(255,248,231,.6);padding:6px 12px 5px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-family:"Anton",sans-serif;color:var(--cream)}
+  .compare{display:grid;gap:0;border:2px solid var(--ink)}
+  .compare div{padding:18px 20px;background:#fff;border-bottom:2px solid var(--ink)}
+  .compare div:last-child{border-bottom:0;background:var(--cream-2)}
+  .compare b{display:block;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:20px;margin-bottom:2px}
+  .compare .bad b{color:var(--ink)} .compare .good b{color:var(--red)}
+  @media (min-width:760px){.compare{grid-template-columns:1fr 1fr}.compare div{border-bottom:0;border-right:2px solid var(--ink)}.compare div:last-child{border-right:0}}
+</style><style>
+  .btn.big{font-size:19px;padding:17px 26px 15px}
+  .btn[aria-disabled="true"]{background:#8a8580;cursor:not-allowed}
+  .path{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:8px 0 10px}
+  .path .ui{padding:3px 9px}
+  .path .arr{color:var(--red);font-weight:700}
+  .demo{font-size:15px;color:var(--ink-soft);font-style:italic}
+
+  /* Prompt builder */
+  .builder{background:#fff;border:2px solid var(--ink);padding:22px 20px;margin-bottom:22px}
+  .builder h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:24px;margin:0 0 4px}
+  .builder > p{margin:0 0 16px;color:var(--ink-soft);font-size:16px}
+  .fields{display:grid;gap:16px}
+  .fields label{display:block;font-weight:700;font-size:16px;margin-bottom:6px}
+  .fields input{width:100%;min-height:50px;font:inherit;font-size:17px;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:0;padding:10px 12px}
+  .fields input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+  .fields .hint{display:block;font-size:14px;color:var(--ink-soft);margin-top:5px}
+  .reset{margin-top:16px;background:none;border:0;padding:8px 0;font:inherit;font-size:15px;font-weight:700;color:var(--red);text-decoration:underline;cursor:pointer;min-height:44px}
+
+  .copy-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 12px}
+  .copy-status{margin:0;font-size:15px;font-weight:700;min-height:1.4em}
+  .copy-status.ok{color:#2E6B3A}
+  .copy-status.err{color:var(--red)}
+  .code.long pre{max-height:520px;overflow:auto;padding-right:6px}
+  .code.long{padding:16px}
+  .slot{background:rgba(208,43,47,.55);color:#fff;padding:0 3px}
+  .code .copy{min-height:36px}
+  .small-status{margin:8px 0 0}
+
+  /* Fixes */
+  details.fix{background:#fff;border:2px solid var(--ink);margin:0 0 12px}
+  details.fix summary{cursor:pointer;list-style:none;padding:16px 48px 14px 18px;position:relative;font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.03em;font-size:20px;line-height:1.2;min-height:44px}
+  details.fix summary::-webkit-details-marker{display:none}
+  details.fix summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:28px;color:var(--red);font-family:"DM Sans",sans-serif;font-weight:700}
+  details.fix[open] summary::after{content:"\2212"}
+  details.fix summary:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+  details.fix .body{padding:0 18px 16px;color:var(--ink-soft)}
+  details.fix .body p{margin:0 0 10px}
+
+  /* Checklist */
+  .checklist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+  .checklist li{border-bottom:2px solid var(--ink)}
+  .checklist label{display:flex;gap:14px;align-items:center;padding:14px 4px;cursor:pointer;min-height:52px}
+  .checklist input{width:24px;height:24px;accent-color:var(--red);flex:0 0 auto;margin:0}
+  .checklist input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .checklist input:checked + span{text-decoration:line-through;color:var(--ink-soft)}
+  .progress{font-weight:700;margin:14px 0 0}
+
+  .disclosure{font-size:14px;margin-top:18px;opacity:.9}
+  @media (min-width:760px){.fields{grid-template-columns:1fr 1fr 1fr}.builder{padding:26px 26px}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <a class="brand display" href="https://www.instagram.com/aiwithunnati/" target="_blank" rel="noopener">AI with Unnati</a>
+  <nav aria-label="Guide sections">
+    <a href="#steps">Steps</a>
+    <a href="#prompt">The prompt</a>
+    <a href="#fixes">Fixes</a>
+    <a href="#checklist">Checklist</a>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="byline">
+      <span>A free guide by <strong>AI with Unnati</strong></span>
+      <a class="chip" href="https://www.instagram.com/aiwithunnati/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        @aiwithunnati
+      </a>
+    </div>
+
+    <span class="tag display">Free guide · Find paid internships</span>
+    <h1 class="display">Build Your Own Paid Internship Finder</h1>
+    <p class="lede">Stop scrolling ten career pages. Make one KOOKO skill that searches for paid internships in your field, puts them in a spreadsheet sorted by the closest deadline, and builds you a colourful dashboard. When you want a fresh list, just run it again.</p>
+
+    <div class="hero-cta">
+      <div class="label">Start here: <strong>Open KOOKO</strong></div>
+      <p>Sign up or sign in on the web with your own account. You don't need to download anything for this guide.</p>
+      <div class="btn-row">
+        <a class="btn big" data-kooko-link target="_blank" rel="noopener">Open KOOKO</a>
+        <a class="btn ghost" href="#prompt">Get the prompt</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU'LL BUILD -->
+<section class="block" style="padding-top:54px">
+  <div class="wrap">
+    <div class="why">
+      <span class="eyebrow">What you'll build</span>
+      <p>A <strong>skill</strong> in KOOKO is a set of saved instructions. <strong>Creating</strong> the skill saves those instructions so you can reuse them. <strong>Running</strong> the skill is what actually searches the web. One prompt in this guide does both, and gives you three things:</p>
+    </div>
+
+    <h3 class="sub">What you get</h3>
+    <div class="flow">
+      <div><b>A reusable skill</b>Your "Paid Internship Finder", saved with your field, location and experience level.</div>
+      <div><b>One spreadsheet</b>Company, role, stipend, deadline, apply link and more, sorted by the closest deadline. In Google Sheets, or as an Excel or CSV file.</div>
+      <div><b>A dashboard</b>Internship cards with search, filters, and deadlines in the next 7 days highlighted.</div>
+    </div>
+
+    <div class="note" style="margin-top:22px"><b>The dashboard is a snapshot.</b> It shows the results from the day you ran the skill. If you edit your Google Sheet later, the dashboard won't update. Run the skill again to get a fresh list.</div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="block" id="steps">
+  <div class="wrap">
+    <span class="eyebrow">Part 01 · Set it up</span>
+    <h2 class="display">7 steps, start to finish</h2>
+    <p class="intro">This is the route we used in our demo. KOOKO may rename or move menus over time, so if a label looks different, look for the closest match.</p>
+
+    <ol class="steps">
+      <li><div>
+        <h4>Open KOOKO</h4>
+        <p>Tap the button and sign up, or sign in if you already have an account. Use your own account, and never share a password or verification code with anyone, including in a chat.</p>
+        <div class="btn-row"><a class="btn" data-kooko-link target="_blank" rel="noopener">Open KOOKO</a></div>
+      </div></li>
+
+      <li><div>
+        <h4>Connect Google Sheets (optional)</h4>
+        <p>In our demo, we went to:</p>
+        <div class="path" aria-label="Plugins, then Connectors, then Google Sheets, then the plus button"><span class="ui">Plugins</span><span class="arr" aria-hidden="true">→</span><span class="ui">Connectors</span><span class="arr" aria-hidden="true">→</span><span class="ui">Google Sheets</span><span class="arr" aria-hidden="true">→</span><span class="ui">+</span></div>
+        <p>Follow Google's sign-in prompts and read the permissions it asks for before you allow them.</p>
+        <p><strong>You can skip this.</strong> If Google Sheets isn't connected, the prompt asks KOOKO to give you an Excel or CSV file instead.</p>
+      </div></li>
+
+      <li><div>
+        <h4>Open the skill creator</h4>
+        <p>In our demo, we went to:</p>
+        <div class="path" aria-label="Plugins, then Skills, then My Skills, then plus Add, then Chat with AI"><span class="ui">Plugins</span><span class="arr" aria-hidden="true">→</span><span class="ui">Skills</span><span class="arr" aria-hidden="true">→</span><span class="ui">My Skills</span><span class="arr" aria-hidden="true">→</span><span class="ui">+ Add</span><span class="arr" aria-hidden="true">→</span><span class="ui">Chat with AI</span></div>
+        <p>If the message box already has text in it, delete it. You'll paste your prompt there instead.</p>
+      </div></li>
+
+      <li><div>
+        <h4>Customise the prompt and send it</h4>
+        <p>Scroll down to the prompt builder, type in your field, location and experience level, then tap <strong>Copy full prompt</strong>. Paste it into KOOKO and send.</p>
+        <div class="btn-row"><a class="btn ghost" href="#prompt">Go to the prompt builder</a></div>
+      </div></li>
+
+      <li><div>
+        <h4>Add the skill if KOOKO asks</h4>
+        <p>If KOOKO shows a skill card with an <span class="ui">Open</span> option, open it. If you see a <span class="ui">+ Add</span> button, click it.</p>
+        <p>If KOOKO stops after making the skill, send this message:</p>
+        <div class="code"><pre id="continue-msg">I’ve added the skill. Continue with the search, spreadsheet and dashboard described in my original prompt.</pre><button class="copy" type="button" data-copy-target="continue-msg" data-status="continue-status">Copy</button></div>
+        <p class="copy-status small-status" id="continue-status" role="status" aria-live="polite"></p>
+        <p>Only treat the skill as saved once KOOKO confirms it.</p>
+      </div></li>
+
+      <li><div>
+        <h4>Open and check your results</h4>
+        <p>Open the dashboard preview and the spreadsheet. Then, for every internship you want to apply to:</p>
+        <ul>
+          <li>Open the original listing (the Source link).</li>
+          <li>Check that applications are still open.</li>
+          <li>Check that the stipend and eligibility match what you need.</li>
+          <li>Make sure the Apply link works.</li>
+        </ul>
+        <p style="margin-top:10px">Try the dashboard's search and filters too. If you share a screenshot, make sure it doesn't show any private account details.</p>
+      </div></li>
+
+      <li><div>
+        <h4>Run it again for a fresh list</h4>
+        <p>Your skill stays saved, but the results don't refresh on their own. Whenever you want new internships, ask KOOKO to run it again with the <a href="#rerun">rerun prompt</a>. Setting up a schedule isn't part of this guide.</p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PROMPT -->
+<section class="block" id="prompt">
+  <div class="wrap">
+    <span class="eyebrow">Part 02 · The prompt</span>
+    <h2 class="display">Your copy-and-paste prompt</h2>
+    <p class="intro">Fill in the three boxes and the prompt below updates by itself. The highlighted words are the parts that change.</p>
+
+    <div class="builder">
+      <h3>Make it yours</h3>
+      <p>Leave a box empty to use the example.</p>
+      <div class="fields">
+        <div>
+          <label for="pref-field">Your field</label>
+          <input id="pref-field" type="text" maxlength="120" autocomplete="off" value="marketing, social media and content creation" aria-describedby="hint-field">
+          <span class="hint" id="hint-field">For example: graphic design, finance, data analysis</span>
+        </div>
+        <div>
+          <label for="pref-location">Location</label>
+          <input id="pref-location" type="text" maxlength="120" autocomplete="off" value="India" aria-describedby="hint-location">
+          <span class="hint" id="hint-location">A country or city, for example: Mumbai</span>
+        </div>
+        <div>
+          <label for="pref-level">Experience level</label>
+          <input id="pref-level" type="text" maxlength="120" autocomplete="off" value="student or fresher" aria-describedby="hint-level">
+          <span class="hint" id="hint-level">For example: final-year student</span>
+        </div>
+      </div>
+      <button class="reset" type="button" id="reset-prefs">Reset to the example</button>
+    </div>
+
+    <div class="copy-bar">
+      <button class="btn big" type="button" data-copy-target="full-prompt" data-status="prompt-status" data-ok="Copied! Now paste it into KOOKO and send.">Copy full prompt</button>
+      <p class="copy-status" id="prompt-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="code long"><pre id="full-prompt" tabindex="0" aria-label="Full KOOKO prompt">Create and help me run a reusable skill called “Paid Internship Finder”.
+
+My preferences:
+- Field: <span class="slot" data-slot="field">marketing, social media and content creation</span>
+- Location: <span class="slot" data-slot="location">India</span>
+- Experience level: <span class="slot" data-slot="level">student or fresher</span>
+- Include remote roles accepting applicants in my specified location
+- Maximum results: 10
+
+Complete the following stages in order.
+
+STAGE 1: CREATE THE REUSABLE SKILL
+
+Create a skill that searches for currently open, explicitly paid internships matching my preferences.
+
+Save these instructions for future runs. If I must click Add or activate the skill myself, tell me exactly what to do and pause until I confirm. Otherwise, continue to Stage 2 once the skill is ready.
+
+Do not claim the skill is saved or activated unless that action succeeded.
+
+STAGE 2: RESEARCH CURRENT OPPORTUNITIES
+
+Search the live web using the actual current date on each run.
+
+Prioritise company careers pages and original application listings. Open source pages to verify details rather than relying only on search snippets.
+
+Find up to 10 qualifying internships. Return fewer if fewer can be verified.
+
+Exclude:
+- Closed or expired listings.
+- Unpaid internships.
+- Opportunities requiring applicants to pay a fee.
+- Duplicate listings.
+- Roles that clearly do not match my location or experience level.
+
+Only include opportunities explicitly described as paid. If payment is confirmed but the amount is missing, write “Not stated”.
+
+Collect:
+1. Company
+2. Role
+3. Location or remote arrangement
+4. Stipend, with currency and payment period
+5. Eligibility
+6. Application deadline
+7. Apply link
+8. Source link
+9. Date checked
+
+Never invent information, sources or URLs.
+
+Do not confuse a start date with an application deadline. If a deadline is missing, write “Not stated”.
+
+Sort by the nearest upcoming deadline, placing unknown deadlines last.
+
+If live web research is unavailable, stop and explain the limitation. Do not generate sample listings and present them as real.
+
+STAGE 3: CREATE THE SPREADSHEET
+
+Use my connected Google Sheets account if available.
+
+Create a new spreadsheet named:
+“Paid Internships — [Field] — Checked [actual date]”
+
+Populate it with the verified results and the nine columns above. Read back the saved rows to check that they match, then return the actual spreadsheet link.
+
+Do not modify unrelated files.
+
+If the connection fails, report the exact error without repeatedly asking me to reconnect. Continue with a downloadable Excel spreadsheet, or CSV if Excel output is unavailable.
+
+If the spreadsheet was created but its link cannot be retrieved, report that distinction and give me its exact title so I can find it in my own Google Drive.
+
+Do not invent a spreadsheet link or claim a file was saved when it was not.
+
+STAGE 4: CREATE THE DASHBOARD
+
+Build a working interactive web dashboard using exactly the same verified results.
+
+Title: “Paid Internship Finder”.
+
+Use a light background with lavender, blue and mint accents. Make it readable and easy to use on desktop and mobile.
+
+Include summary cards showing:
+- Total internships found.
+- Number of remote opportunities.
+- Number with confirmed deadlines within the next 7 days.
+
+Calculate these numbers from the results. Exclude unknown deadlines from the closing-soon count.
+
+Create internship cards showing:
+- Company and role.
+- Location or remote status.
+- Stipend.
+- Eligibility.
+- Application deadline.
+- Clickable Apply and Source buttons.
+
+Include:
+- A working text search field for company and role.
+- Filters for role and work arrangement.
+- A Clear filters button.
+- Nearest-deadline sorting, with unknown deadlines last.
+- Orange highlights for deadlines within the next 7 days.
+- A useful empty state if no results match a filter.
+
+Show the date checked prominently.
+
+Label the dashboard as a snapshot unless actual live syncing is implemented. Do not imply that changes in Google Sheets automatically update it.
+
+Include the real spreadsheet link if available. If not, provide the downloadable spreadsheet separately and explain the limitation in your chat response.
+
+Do not fill the dashboard with code, debugging logs or connector errors.
+
+Give me a working preview I can open. Do not publish it publicly.
+
+STAGE 5: CHECK AND REPORT
+
+Check that:
+- The spreadsheet and dashboard contain the same records.
+- Summary counts match the records.
+- Search, filters and sorting work.
+- Apply and Source buttons use the verified URLs.
+- Unknown information is clearly labelled.
+- The date checked is accurate.
+
+Report what you tested, what you could not test, and any remaining limitations.
+
+Provide:
+1. The saved skill’s name and status.
+2. The dashboard preview.
+3. The actual spreadsheet link or downloadable file.
+4. A short instruction for running the skill again.
+
+Do not submit applications, contact employers or schedule recurring tasks.
+
+For future runs, search again and create refreshed outputs. Preserve previous files unless I explicitly ask you to replace them.</pre></div>
+
+    <div class="note"><b>One prompt, two jobs.</b> In our demo, we used one prompt to create the skill and a second one to run it. This prompt puts both into a single message. If KOOKO stops after creating the skill, send the message from <a href="#steps">step 5</a> to carry on.</div>
+
+    <h3 class="sub" id="rerun">Rerun prompt</h3>
+    <p class="intro" style="margin-bottom:14px">Use this whenever you want a fresh list from your saved skill.</p>
+    <div class="code"><pre id="rerun-prompt">Run my Paid Internship Finder skill again using my previous preferences. Search the live web afresh, exclude closed opportunities, and create an updated spreadsheet and dashboard snapshot. Show the new date checked and preserve the previous files.</pre><button class="copy" type="button" data-copy-target="rerun-prompt" data-status="rerun-status">Copy</button></div>
+    <p class="copy-status small-status" id="rerun-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- GOOD TO KNOW -->
+<section class="block">
+  <div class="wrap">
+    <span class="eyebrow">Read this before you apply</span>
+    <h2 class="display">Good to know</h2>
+    <div class="note"><b>No guarantees.</b> This finds listings for you to check. It can't promise you'll get an internship, and it won't find every internship out there.</div>
+    <div class="note"><b>Always check the original listing.</b> Listings close and change. Before you apply, confirm the deadline, stipend and eligibility on the employer's own page.</div>
+    <div class="note"><b>Fewer results can be a good sign.</b> The prompt tells KOOKO to include only internships it can verify, so you may get fewer than 10. That's better than made-up ones.</div>
+    <div class="note"><b>Usage and limits.</b> Check KOOKO's own plans and limits. This guide doesn't cover pricing.</div>
+    <div class="note"><b>Keep your account private.</b> Never share passwords or verification codes, and don't post screenshots that show private account details.</div>
+  </div>
+</section>
+
+<!-- FIXES -->
+<section class="block" id="fixes">
+  <div class="wrap">
+    <span class="eyebrow">Part 03 · Troubleshooting</span>
+    <h2 class="display">If something goes wrong</h2>
+    <p class="intro">Tap a problem to see the fix.</p>
+
+    <details class="fix">
+      <summary>Google says connected, but KOOKO can't use Sheets</summary>
+      <div class="body">
+        <p>A "connected" label doesn't always mean the chat you're in can use it. Ask KOOKO to check:</p>
+        <div class="code"><pre id="fix-check">Check whether the Google Sheets connector is available in this chat and tell me the exact error.</pre><button class="copy" type="button" data-copy-target="fix-check" data-status="fix-status">Copy</button></div>
+        <p class="copy-status small-status" id="fix-status" role="status" aria-live="polite"></p>
+        <p>If that doesn't help, start a new chat with your saved skill. Still stuck? Let KOOKO make the Excel or CSV file instead, and contact KOOKO support. There's no need to keep reconnecting, and don't turn off any browser security settings to make it work.</p>
+      </div>
+    </details>
+
+    <details class="fix">
+      <summary>The sheet was made, but there's no link</summary>
+      <div class="body">
+        <p>Search for the exact spreadsheet title in your Google Drive. A missing link doesn't mean the sheet wasn't created.</p>
+      </div>
+    </details>
+
+    <details class="fix">
+      <summary>I only got a skill description</summary>
+      <div class="body">
+        <p>The skill may need to be added before it can run. Add it (step 5), then send the continue message from <a href="#steps">step 5</a>.</p>
+      </div>
+    </details>
+
+    <details class="fix">
+      <summary>I got fewer than 10 internships</summary>
+      <div class="body">
+        <p>Fewer verified results are better than invented ones. To get more, try a broader field or location in the prompt builder and send it again.</p>
+      </div>
+    </details>
+
+    <details class="fix">
+      <summary>The dashboard doesn't update</summary>
+      <div class="body">
+        <p>The dashboard is a snapshot of one run. Run the skill again with the <a href="#rerun">rerun prompt</a> to get refreshed results.</p>
+      </div>
+    </details>
+
+    <details class="fix">
+      <summary>A listing has already closed</summary>
+      <div class="body">
+        <p>Listings change all the time. Check the employer's application page before you apply, and rerun the skill when you need a fresh list.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="block" id="checklist">
+  <div class="wrap">
+    <span class="eyebrow">Part 04 · Final check</span>
+    <h2 class="display">Your checklist</h2>
+    <p class="intro">Tick these off before you start applying.</p>
+    <ul class="checklist">
+      <li><label><input type="checkbox"><span>Skill created and added</span></label></li>
+      <li><label><input type="checkbox"><span>Search completed using current sources</span></label></li>
+      <li><label><input type="checkbox"><span>Spreadsheet opens, or is downloaded</span></label></li>
+      <li><label><input type="checkbox"><span>Dashboard opens</span></label></li>
+      <li><label><input type="checkbox"><span>Filters and application links checked</span></label></li>
+      <li><label><input type="checkbox"><span>Eligibility and deadlines checked on the original listings</span></label></li>
+      <li><label><input type="checkbox"><span>Snapshot date is visible</span></label></li>
+    </ul>
+    <p class="progress" id="progress" aria-live="polite">0 of 7 done</p>
+  </div>
+</section>
+</main>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta-card">
+      <span class="eyebrow">Ready?</span>
+      <h3 class="display">Find your paid internships</h3>
+      <p>Open KOOKO, paste your prompt, and get every internship in one sheet, sorted by the closest deadline.</p>
+      <a class="btn big" data-kooko-link target="_blank" rel="noopener">Open KOOKO</a>
+    </div>
+
+    <div class="cta-card">
+      <span class="eyebrow">More free guides</span>
+      <h3 class="display">Follow AI with Unnati</h3>
+      <p>New AI tools, prompts and step-by-step guides that save you hours. Follow along so you don't miss the next one.</p>
+      <a class="btn" href="https://www.instagram.com/aiwithunnati/" target="_blank" rel="noopener">Follow @aiwithunnati</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="name">Unnati Tripathi</div>
+    <div class="title">AI Educator &amp; Content Creator · CEO &amp; Co-Founder, Maester Labs</div>
+    <a href="https://www.instagram.com/aiwithunnati/" target="_blank" rel="noopener">@aiwithunnati</a>
+    <p class="fine disclosure">This guide accompanies a paid collaboration with KOOKO. KOOKO is not a Google product, and this guide is not affiliated with Google. Menu names, features and internship listings can change, so check KOOKO and each employer's page for the latest. Checked on 3 December 2026.</p>
+    <div class="copy">© 2026 Unnati Tripathi. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  /* KOOKO links: every button reads the one link in config.js */
+  var cfg = window.GUIDE_CONFIG || {};
+  var url = String(cfg.kookoUrl || '').trim();
+  var linkOk = /^https:\/\//.test(url) && url.indexOf('PASTE_') === -1;
+  document.querySelectorAll('[data-kooko-link]').forEach(function(a){
+    if (linkOk) { a.href = url; }
+    else { a.removeAttribute('href'); a.setAttribute('aria-disabled','true'); a.textContent = 'KOOKO link coming soon'; }
+  });
+
+  /* Prompt builder: values go in as plain text (textContent), never as HTML */
+  var defaults = { field:'marketing, social media and content creation', location:'India', level:'student or fresher' };
+  var inputs = {};
+  function clean(v){ return String(v).replace(/\s+/g,' ').trim().slice(0,120); }
+  function render(key){
+    var v = clean(inputs[key].value) || defaults[key];
+    document.querySelectorAll('[data-slot="'+key+'"]').forEach(function(s){ s.textContent = v; });
+  }
+  Object.keys(defaults).forEach(function(key){
+    inputs[key] = document.getElementById('pref-'+key);
+    inputs[key].addEventListener('input', function(){ render(key); });
+    render(key);
+  });
+  document.getElementById('reset-prefs').addEventListener('click', function(){
+    Object.keys(defaults).forEach(function(key){ inputs[key].value = defaults[key]; render(key); });
+  });
+
+  /* Copy buttons, with a select-the-text fallback when the clipboard is blocked */
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function selectText(el){
+    var range = document.createRange(); range.selectNodeContents(el);
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+  }
+  document.querySelectorAll('[data-copy-target]').forEach(function(btn){
+    var target = document.getElementById(btn.getAttribute('data-copy-target'));
+    var status = document.getElementById(btn.getAttribute('data-status'));
+    var label = btn.textContent, timer;
+    btn.addEventListener('click', function(){
+      copyText(target.textContent).then(function(ok){
+        clearTimeout(timer);
+        if (ok) {
+          btn.textContent = 'Copied!';
+          status.className = status.className.replace(/\s?(ok|err)/g,'') + ' ok';
+          status.textContent = btn.getAttribute('data-ok') || 'Copied.';
+        } else {
+          selectText(target);
+          status.className = status.className.replace(/\s?(ok|err)/g,'') + ' err';
+          status.textContent = "Couldn't copy automatically. The text is now selected: press and hold it (or use Ctrl/Cmd + C) to copy.";
+        }
+        timer = setTimeout(function(){ btn.textContent = label; }, 1800);
+      });
+    });
+  });
+
+  /* Checklist counter (nothing is saved or sent anywhere) */
+  var boxes = document.querySelectorAll('.checklist input');
+  var progress = document.getElementById('progress');
+  function count(){
+    var n = 0; boxes.forEach(function(b){ if (b.checked) n++; });
+    progress.textContent = n === boxes.length ? 'All done. Good luck with your applications!' : n + ' of ' + boxes.length + ' done';
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', count); });
+})();
+</script>
+</body>
+</html>
